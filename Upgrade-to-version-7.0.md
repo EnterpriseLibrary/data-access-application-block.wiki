@@ -36,5 +36,21 @@ Then, add the following configuration under the root `configuration` element. Th
 The `defaultDatabase` attribute of the `dataConfiguration` element specifies the name of the connection string to use if `DatabaseProviderFactory.CreateDefault()` is used.
 The `name` of each `add` element specifies the ADO.NET data provider the `databaseType` supports.
 ## Oracle
+Just as in previous versions, Oracle database provider requires some extra configuration to configure packages.
 
+First, add this element under the `configuration/configSections` hierarchy:
+```xml
+<section name="oracleConnectionSettings" type="Microsoft.Practices.EnterpriseLibrary.Data.Oracle.Configuration.OracleConnectionSettings, Microsoft.Practices.EnterpriseLibrary.Data.Oracle" />
+```
+Then, add the `oracleConnectionSettings` section under the root `configuration` element:
+```xml
+  <oracleConnectionSettings>
+    <add name="OracleTest">
+      <packages>
+        <add name="TESTPACKAGE" prefix="TESTPACKAGETOTRANSLATE" />
+      </packages>
+    </add>
+  </oracleConnectionSettings>
+```
 # Deprecation
+This version removes support for older .NET frameworks, which are no longer supported by Microsoft.
