@@ -5,10 +5,10 @@ DAAB 7.0 is composed of the following packages:
 |Package name                            |Supports database | Supports platform
 |----------------------------------------|------------------|----------------
 |EnterpriseLibrary.Data.NetCore          |Any database not directly supported by other packages, through `GenericDatabase`| .NET Standard 2.0, .NET Core 2.1, .NET Core 3.1, .NET Framework 4.5.2, 4.6, 4.7
-|EnterpriseLibrary.Data.SqlServer.NetCore|SQL Server        |.NET Standard 2.0, .NET Core 2.1, 3.1, .NET Framework 4.5.2, 4.6, 4.7
-|EnterpriseLibrary.Data.Oracle.NetCore   |Oracle            |.NET Standard 2.0, .NET Core 2.1, 3.1, .NET Framework 4.5.2, 4.6, 4.7
-|EnterpriseLibrary.Data.OleDb.NetCore    |OLE DB providers  |.NET Standard 2.0, .NET Core 2.1, 3.1, .NET Framework 4.5.2, 4.6, 4.7
-|EnterpriseLibrary.Data.Odbc.NetCore     |ODBC providers    |.NET Standard 2.0, .NET Core 2.1, 3.1, .NET Framework 4.5.2, 4.6, 4.7
+|EnterpriseLibrary.Data.SqlServer.NetCore|SQL Server        |.NET Standard 2.0, .NET Core 2.1, .NET Core 3.1, .NET Framework 4.5.2, 4.6, 4.7
+|EnterpriseLibrary.Data.Oracle.NetCore   |Oracle            |.NET Standard 2.0, .NET Core 2.1, .NET Core 3.1, .NET Framework 4.5.2, 4.6, 4.7
+|EnterpriseLibrary.Data.OleDb.NetCore    |OLE DB providers  |.NET Standard 2.0, .NET Core 2.1, .NET Core 3.1, .NET Framework 4.5.2, 4.6, 4.7
+|EnterpriseLibrary.Data.Odbc.NetCore     |ODBC providers    |.NET Standard 2.0, .NET Core 2.1, .NET Core 3.1, .NET Framework 4.5.2, 4.6, 4.7
 |EnterpriseLibrary.Data.SqlCe.NetCore    |SQL CE embedded db|.NET Framework 4.5.2, 4.6, 4.7
 
 # Configuration
@@ -53,4 +53,14 @@ Then, add the `oracleConnectionSettings` section under the root `configuration` 
   </oracleConnectionSettings>
 ```
 # Deprecation
-This version removes support for older .NET frameworks, which are no longer supported by Microsoft.
+This version removes support for older .NET frameworks, which are no longer supported by Microsoft. The following frameworks are no longer supported directly:
+
+Version | End of Support Date
+--------|---------------
+Core 2.0|October 1, 2018
+Core 3.0|March 3, 2020
+.NET Framework 4.5|January 12, 2016
+
+The frameworks currently supported directly are listed above. Other frameworks are supported by the version closest to them from below. E.g. .NET Framework 4.6.1 is supported by the version for .NET Framework 4.6.
+
+A future version will add direct support for .NET 5 and .NET Framework 4.8.
